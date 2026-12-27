@@ -3,6 +3,7 @@ import { FileCheck2, LockKeyhole, ListChecks, Sheet, CheckCheck, X, CircleCheck,
 import { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Results } from './components/Results'
+import { countCells } from './utils/cells.ts'
 import { checkBatch } from './validation/check.ts'
 import type { Row } from './validation/types.ts'
 import './style.css'
@@ -15,7 +16,7 @@ function App() {
   const [text, setText] = useState('')
   const [rows, setRows] = useState<Row[]>([])
   const [message, setMessage] = useState('')
-  const count = text.split(/[\r\n\t]/).filter(s => s.trim()).length
+  const count = countCells(text)
   function edit(value: string, hint = '') {
     version.current++
     setBusy(false)
@@ -79,3 +80,4 @@ function App() {
   </>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
+

@@ -16,7 +16,7 @@ export function describe({result: r}: Row) {
 }
 
 function cell(value: string, separator: string) {
-  const safe = /^[\s\u0000-\u001f]*[=+@\-＝＋＠－]/u.test(value) ? "'" + value : value
+  const safe = /^[\s\p{Cf}\p{Cc}]*[=+@\-＝＋＠－]/u.test(value) ? "'" + value : value
   return separator === '\t' ? safe.replace(/[\x00-\x1f\u2028\u2029]/g, ' ') : '"' + safe.replaceAll('"','""') + '"'
 }
 
@@ -31,3 +31,4 @@ export function serialize(rows: Row[], separator: ',' | '\t' = ',') {
   })]
   return lines.map(line => line.map(v => cell(v, separator)).join(separator)).join('\r\n')
 }
+

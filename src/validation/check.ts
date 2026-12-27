@@ -1,4 +1,5 @@
 import { states, types } from '../data/codes.ts'
+import { cells } from '../utils/cells.ts'
 import { normalize } from '../utils/normalize.ts'
 import type { Position, Result, Row } from './types.ts'
 
@@ -8,8 +9,11 @@ function invalid(message: string, start = 0, end = Infinity): Result {
 
 function checkLLPIN(id: string): Result {
   if (/^[A-Z]{3}[0-9]{4}$/.test(id)) return invalid('Missing hyphen after the first three letters.', 2, 4)
+  if (id.includes('-') && id.indexOf('-') !== 3)
+    return invalid('Expected three letters before the hyphen.', 0, id.indexOf('-')+1)
   if (id[3] !== '-') return invalid('Expected a hyphen at position 4.', 3, 4)
-  if (!/^[A-Z]{3}$/.test(id.slice(0, 3))) return invalid('Expected three letters before the hyphen.', 0, 3)
+  const prefixError = id.slice(0,3).search(/[^A-Z]/)
+  if (prefixError >= 0) return invalid('Expected three letters before the hyphen.', prefixError, prefixError+1)
   if (id.length === 8) {
     const bad = id.slice(4).search(/[^0-9]/)
     if (bad >= 0) return invalid(`Expected a digit at position ${bad+5}.`, bad+4, bad+5)
@@ -62,7 +66,7 @@ export function validate(raw: string, currentYear: number): Result {
   if (!id) return invalid('Enter a CIN or LLPIN.')
   const bad = id.search(/[^A-Z0-9-]/)
   if (bad >= 0) return invalid(`Unexpected character at position ${bad + 1}. Use ASCII letters, digits or a standard LLPIN hyphen.`, bad, bad + 1)
-  if (id.length <= 12 && (id.includes('-') || /^[A-Z]{3}/.test(id))) return checkLLPIN(id)
+  if (id.length <= 12 && (/^[A-Z0-9]{1,5}-/.test(id) || /^[A-Z]{3}[0-9]/.test(id))) return checkLLPIN(id)
   if (id.length === 21 || /^[LU][0-9]/.test(id)) return checkCIN(id, currentYear)
   return invalid('Expected a 21-character CIN or an LLPIN like AAA-1234.')
 }
@@ -70,15 +74,13 @@ export function validate(raw: string, currentYear: number): Result {
 export function checkBatch(text: string, currentYear: number): Row[] {
   const rows: Row[] = []
   const seen = new Map<string, Position>()
-  text.split(/\r\n?|\n/).forEach((line, index) => {
-    line.split('\t').forEach((raw, cell) => {
-      const id = normalize(raw)
-      if (!id) return
-      const position = { line: index + 1, column: cell + 1 }
-      const duplicateOf = seen.get(id)
-      if (!duplicateOf) seen.set(id, position)
-      rows.push({ ...position, id, duplicateOf, result: validate(id, currentYear) })
-    })
-  })
+  for (const {line, column, raw} of cells(text)) {
+    const id = normalize(raw)
+    if (!id) continue
+    const position = {line, column}
+    const duplicateOf = seen.get(id)
+    if (!duplicateOf) seen.set(id, position)
+    rows.push({ ...position, id, duplicateOf, result: validate(id, currentYear) })
+  }
   return rows
 }
