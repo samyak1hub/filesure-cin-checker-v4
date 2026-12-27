@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+:root {
+  font: 14px/1.5 "Geist Variable",sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #192839;
+  background: #f7f8fb;
+  --line: #dfe3ec;
+  --purple: #864d94;
+  --muted: #566379;
+  --green: #126047;
+  --amber: #824609;
+  --red: #a02239;
+}
+.wrap { width: min(1064px,94%); margin: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+header div, .bar, .filters, .notice { display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+svg { width:16px; height:16px; flex:none; stroke-width:1.8 }
+button, label, small, strong, header b { display:inline-flex; align-items:center; gap:8px }
+header div { height:64px; color:var(--muted); gap:16px }
+header b { font-size:20px; font-weight:780; color:#864d94; text-transform:uppercase; letter-spacing:-.03em }
+header b svg { width:24px; height:24px; stroke-width:2.25 }
+header span { border-left:1px solid var(--line); padding-left:16px }
+header small { margin-left:auto; font-size:12px }
+main { padding:32px 0 64px }
+h1 { font-size:28px; font-weight:600; line-height:1.25; letter-spacing:-.028em; margin-bottom:8px }
+p, .actions span, .pages span, dt, .source { color:var(--muted) }
+form, section { border:1px solid var(--line); border-radius:16px; background:white; padding:16px 24px; box-shadow:0 2px 4px #26325206,0 8px 24px #26325204 }
+form { margin-top:24px }
+h2, label { font-size:17px; font-weight:650; letter-spacing:-.02em; margin-right:auto }
+label svg { color:var(--purple); width:20px; height:20px }
+form .bar { min-height:40px }
+button { font-size:14px; font-weight:500; border:1px solid #cfd5e1; border-radius:7px; padding:8px 14px; min-height:40px; justify-content:center; cursor:pointer }
+[hidden] {display:none}
+button:disabled { color:#647084; cursor:default; background:#f7f8fa }
+button.link { border-color:transparent; color:var(--purple); padding-inline:8px }
+button.primary { background:var(--purple); color:white; border-color:transparent; padding-inline:24px; box-shadow:0 2px 3px #70287721 }
+button:hover:enabled { background:#f9f5fc; border-color:#caa6d2 }
+button.primary:hover:enabled { background:#692573 }
+:focus-visible { outline:3px solid #893999; outline-offset:2px }
+textarea,code,.source { font-family:inherit; font-variant-numeric:tabular-nums; font-size:14px }
+textarea {display:block; width:100%; resize:vertical; min-height:84px; outline:none; line-height:1.5}
+.input-box { background:#fafbfe; border:1px solid #c7cfde; border-radius:10px; padding:12px 16px; margin:8px 0 16px; line-height:1.5 }
+textarea::placeholder {color:#617087}
+.input-box:focus-within { background:white; border-color:var(--purple); outline:3px solid #eddef4; outline-offset:0 }
+.actions span, .pages span { font-size:13px; margin-left:auto }
+.notice { margin:16px 4px; flex-wrap:nowrap; font-size:13px }
+.notice svg {color:var(--green)}
+.notice.error,.notice.error svg {color:var(--red)}
+.filters { margin:16px 0 8px }
+.filters button { font-weight:550; border:1px solid transparent; padding:6px 10px; color:#46536a }
+.filters b { padding:2px 7px; border-radius:6px; background:#edf0f6; font-size:12px; font-weight:650 }
+.filters [aria-pressed=true] { color:#864d94; background:#f6eff8; border-color:#dab7e2 }
+.filters [aria-pressed=true] b, .filters [data-filter=duplicates] b { background:#f1e4f7; color:#6f2880 }
+.filters [data-filter=valid] b, .valid { background:#e3f6ee; color:var(--green) }
+.filters [data-filter=invalid] b, .invalid { background:#ffeced; color:var(--red) }
+.filters [data-filter=review] b, .review { background:#fff2d5; color:var(--amber) }
+section {scroll-margin-top:8px}
+section > p { font-size:12px }
+.columns,summary { display:grid; grid-template-columns:80px minmax(192px,1fr) 128px 1.65fr 16px; gap:8px; align-items:center; padding:12px 16px }
+.columns { position:sticky; top:0; z-index:1; margin-top:16px; background:#f1f4f9; color:#46546a; border-radius:8px 8px 0 0; font-size:12px; font-weight:620 }
+details { border-bottom:1px solid #e8ebf2; overflow-wrap:anywhere }
+details:last-child { border:none }
+summary { min-height:48px; cursor:pointer; list-style:none; scroll-margin-top:56px }
+summary::-webkit-details-marker {display:none}
+summary:hover, details[open] {background:#fcf8fd}
+.source { font-size:12px; font-weight:550 }
+.identifier small { display:flex; font-size:12px; gap:4px; color:#743284; margin-top:4px }
+small svg, strong svg { width:14px; height:14px }
+strong { justify-self:start; gap:5px; font-size:12px; font-weight:600; padding:4px 8px; border-radius:6px }
+.notes { font-size:13px; color:#35445a }
+.invalid + .notes {color:var(--red)}
+.review + .notes {color:var(--amber)}
+mark { background:#ffdce1; color:#99152a; text-decoration:underline; font-weight:750; padding-block:2px }
+.chevron { color:#56637b }
+details[open] .chevron { transform:rotate(180deg); color:var(--purple) }
+dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); padding:8px 16px 16px; gap:16px }
+dt {font-size:12px}
+dd {font-weight:570; margin-top:4px}
+.pages {margin-top:16px}
+.pages span {margin:0 auto 0 0}
+@media(max-width:719px) {
+  header div {height:52px}
+  header small,.columns {display:none}
+  main {padding-top:16px}
+  h1 {font-size:23px}
+  form,section {padding:12px 16px; border-radius:12px}
+  form {margin-top:16px}
+  button {min-height:44px; padding:8px}
+  textarea {font-size:16px}
+  .input-box {padding:6px 8px; margin:6px 0}
+  .notice {margin:12px 0}
+  .filters {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; margin-top:8px}
+  .filters button {grid-column:span 2; padding:4px 0; gap:4px; flex-wrap:wrap; background:#f6f7fb; font-size:12px}
+  .filters button:nth-child(-n+2) {grid-column:span 3}
+  .filters b {padding:2px 5px}
+  section > p {margin-bottom:8px}
+  section .bar button {font-size:12px; gap:4px}
+  summary {grid-template-columns:1fr auto 16px; padding:8px 0; gap:2px 8px}
+  .chevron {grid-area:1/3}
+  strong {grid-area:1/2}
+  .identifier,.notes {grid-column:1/-1}
+  dl {grid-template-columns:1fr 1fr; padding:8px}
+}
+@media(max-width:410px) {
+  section .bar {gap:4px}
+  section .bar button {padding:6px}
+  section .bar button svg {display:none}
+}
+@media(max-width:365px) {
+  h2 {width:100%}
+  form,section {padding-inline:10px}
+  .filters button {flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference) {
+  button,summary,.input-box,.chevron {transition:background-color 160ms,border-color 160ms,transform 160ms}
+}
+
+header b svg { color:#a860b9 }
+code { font-weight:500; letter-spacing:.012em }
+.source { font-weight:500 }
+.filters b { min-width:22px; text-align:center }
+button:enabled:active { background:#eee2f3; box-shadow:inset 0 1px 3px #40214b22 }
+button.primary:enabled:active { background:#582b65 }
+button[data-copied=true] {color:var(--green); background:#e3f6ee}
+form[aria-busy=true] .primary {cursor:progress; background:#654074}
+details[open] {box-shadow:inset 3px 0 #a860b9}
+details[open] summary:hover {background:#f6eff8}
+summary:focus-visible {outline-offset:-2px}
+.input-box:focus-within {outline:2px solid #864d94;outline-offset:1px}
+@media(min-width:720px) and (max-width:900px) {
+  main {padding-top:16px}
+  .input-box textarea {height:63px;min-height:63px}
+  .input-box {margin:8px 0;padding:8px 12px}
+  .notice {margin:8px 0}
+  .columns {margin-top:8px}
+  header div {height:52px}
+  form,section {padding:12px 16px}
+  form {margin-top:16px}
+  button,.filters button {min-height:44px}
+  .filters {gap:4px; margin-top:8px}
+  .filters button {padding-inline:6px; gap:4px}
+  .columns,summary {grid-template-columns:56px 192px 120px 1fr 16px; padding:8px; min-height:48px}
+  dl {grid-template-columns:repeat(3,1fr);gap:8px}
+}
+@media(max-width:719px) {
+  header div {gap:8px; height:48px}
+  header b {font-size:16px; gap:4px}
+  header span {font-size:12px; padding-left:8px}
+  header b svg {width:18px}
+  main {padding:12px 0 24px}
+  h1 {margin-bottom:4px}
+  main > p, #hint {font-size:13px}
+  form,section {padding:8px 12px}
+  form {margin-top:12px}
+  .notice {margin:8px 0}
+  .filters {margin:4px 0 6px}
+  .bar h2 {font-size:16px}
+  .input-box textarea {height:72px; min-height:72px}
+  details[open] {box-shadow:none}
+  details[open] summary,details[open] dl {padding-inline:6px}
+  dl {gap:8px}
+  .notes {line-height:18px}
+  .pages {margin-top:8px}
+  .actions button.primary {min-width:104px;padding-inline:12px}
+  .actions {gap:4px}
+}
+@media(max-width:360px) {
+  .actions span {font-size:12px}
+  .actions button.primary {min-width:88px;padding-inline:8px}
+  header b svg {display:none}
+}
