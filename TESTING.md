@@ -1,6 +1,22 @@
 # V4 verification record
 
-27 December 2026
+## 28 December 2026 · Redesigned checker
+
+[Release e0dd430](https://github.com/samyak1hub/filesure-cin-checker-v4/commit/e0dd430cbb4580bc6c0ef0a52f99fb5dd9997a77) passed 56 local tests with no failures or skips. The production build passed TypeScript and Vite checks. These are local results.
+
+- Three additional tests cover comma-separated cells, quoted commas, blank cells and precise space or non-breaking space positions in CINs and LLPINs.
+- The export test now quotes the formula input `"=SUM(1,2)"` so the comma stays in one cell. The CSV and TSV formula-protection assertions remain in place.
+- Headless Chrome exercised the input and results views at 320, 375, 768 and 1440 CSS pixels without horizontal page overflow. The checks included the keyboard shortcut, invalid filter, sample loading and pagination across 102 rows. See [screenshots](README.md#screenshots).
+- On the public website, pasting the following input returned two valid formats and one invalid row. The first row highlighted the space at position 7.
+
+```text
+L17110 MH1973PLC019786
+L17110MH1973PLC019786, AAA-1234
+```
+
+The earlier accessibility, clipboard and network observations below apply to the previous build. They were not repeated in full for this release.
+
+## 27 December 2026 · Earlier build
 
 ## Reproduce
 

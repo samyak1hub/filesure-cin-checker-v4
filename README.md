@@ -8,6 +8,8 @@ An independent FileSure internship assessment. Paste Indian company and LLP iden
 
 ## Using the checker
 
+Separate identifiers with new lines, tabs or commas. Wrap a cell containing a comma in double quotes. The checker flags internal spaces, including non-breaking spaces, at their exact position.
+
 Paste a column or rectangular spreadsheet range, then select **Check** or press Ctrl / Cmd + Enter. Try these examples.
 
 ~~~text
@@ -22,6 +24,13 @@ The first row decodes a listed public limited company in Maharashtra incorporate
 - Expand a row for details. R2C1 means row 2, column 1 of the pasted range.
 - Filter by format, review status or duplicates. Repeats retain their original positions and count toward format totals.
 - Copy or download every matching row across all pages. Import code columns as text to preserve leading zeros.
+
+## Screenshots
+
+| View | Input and format guide | Validation results |
+| --- | --- | --- |
+| Desktop (1440 px) | [Input](docs/FileSure-1440-empty.png) | [Results](docs/FileSure-1440-results.png) |
+| Mobile (375 px) | [Input](docs/FileSure-375-empty.png) | [Results](docs/FileSure-375-results.png) |
 
 ## Architecture and validation
 
@@ -71,5 +80,4 @@ The audited Node runs processed 50,000 mixed identifiers in median times of 121 
 - [MCA Form 3 guidance](https://mca.gov.in/content/dam/mca/pdf/Revised-Filing-Steps-and-FAQs-of-Form-3-LLP-20230607.pdf) distinguishes LLPINs from other identifiers.
 - [Geist font licence](OFL-Geist.txt) covers the bundled typeface under SIL OFL 1.1.
 
-The ai-chats directory is reserved for original exports. The AI review is an engineering retrospective.
-- Spreadsheet input accepts tabs and commas as cell separators, while quoted separators stay inside their cell. Internal spaces and non-breaking spaces remain invalid and identify the exact position.
+[AI conversations](ai-chats/) include a development snapshot, an Antigravity export and selected release excerpts. The excerpts are incomplete. [AI review](AI-REVIEW.md) describes engineering decisions separately.
