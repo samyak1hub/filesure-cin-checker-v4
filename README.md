@@ -2,6 +2,8 @@
 
 [Open the live checker](https://filesure-cin-checker-v4.vercel.app) · [Testing evidence](TESTING.md) · [AI review](AI-REVIEW.md)
 
+[Download the walkthrough (MP4, 8:03)](https://github.com/samyak1hub/filesure-cin-checker-v4/releases/download/demo-v1/FileSure-Demo.mp4) · [English captions (SRT)](https://github.com/samyak1hub/filesure-cin-checker-v4/releases/download/demo-v1/FileSure-Captions.srt)
+
 An independent FileSure internship assessment. Paste Indian company and LLP identifiers to check their format and decode the fields they contain. No account, API key or backend is required.
 
 **A valid format does not confirm registration, active status or current listing information.** Consult MCA master data for official records.
