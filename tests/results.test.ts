@@ -18,7 +18,7 @@ test('mark both incorrect segments', () => {
   assert.match(describe(row),/Registration/)
 })
 test('CSV quotes and formula protection in both formats', () => {
-  const data = checkBatch('=SUM(1,2)\n"bad"\n+123\n@x',2026)
+  const data = checkBatch('"=SUM(1,2)"\t"bad"\t+123\t@x',2026)
   assert.ok(serialize(data).includes('"""BAD"""'))
   for (const sep of [',','\t'] as const) {
     const output = serialize(data,sep)

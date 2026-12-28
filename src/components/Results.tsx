@@ -18,6 +18,11 @@ export function Results({rows}: {rows: Row[]}) {
     })
   }
   const visible = select(rows, filter)
+  const counts = { all: rows.length, valid: 0, invalid: 0, review: 0, duplicates: 0 }
+  for (const row of rows) {
+    counts[row.result.status]++
+    if (row.duplicateOf) counts.duplicates++
+  }
 
   async function copy() {
     try {
@@ -47,10 +52,10 @@ export function Results({rows}: {rows: Row[]}) {
       {(Object.keys(labels) as Filter[]).map(key =>
         <button data-filter={key} key={key} aria-pressed={filter === key} onClick={() => {
           setFilter(key); setOffset(0); setFeedback('')
-        }}>{labels[key]} <b>{select(rows,key).length}</b></button>)}
+        }}>{labels[key]} <b>{counts[key]}</b></button>)}
     </div>
     <p role="status" aria-atomic="true">{feedback || (visible.length
-      ? 'Copy or export all ' + visible.length + ' matches.'
+      ? 'Showing ' + (offset + 1) + '–' + Math.min(offset + size, visible.length) + ' of ' + visible.length + '. Copy and CSV include all matching rows.'
       : 'No matching rows. Select All to return to the full list.')}</p>
     {!!visible.length && <>
       <div className="columns" aria-hidden="true"><span>Cell</span><span>Identifier</span><span>Format</span><span>Details or issue</span></div>

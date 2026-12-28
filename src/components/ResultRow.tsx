@@ -7,13 +7,13 @@ function Identifier({row}: {row: Row}) {
   if (result.status !== 'invalid') return <code>{id}</code>
   return <code>{id.slice(0, 60).split('').map((char, i) =>
     result.ranges.some(([start,end]) => i >= start && i < end)
-      ? <mark key={i}>{/[\s\u200b-\u200f\u202a-\u202e]/.test(char) ? '?' : char}</mark> : char
-  )}{id.length > 60 && '.'}</code>
+      ? <mark key={i}>{/[\s\u200b-\u200f\u202a-\u202e]/.test(char) ? '␣' : char}</mark> : char
+  )}{id.length > 60 && '…'}</code>
 }
 
 export function ResultRow({row}: {row: Row}) {
   const r = row.result
-  const fields = r.status === 'invalid' ? [['Expected CIN','L/U ? 5 digits ? state ? year ? type ? 6 digits'],['Expected LLPIN','AAA-1234']] :
+  const fields = r.status === 'invalid' ? [['Expected CIN','L/U · 5 digits · state · year · type · 6 digits'],['Expected LLPIN','AAA-1234']] :
     r.kind === 'LLPIN' ? [['Series',r.series],['Sequence',r.sequence],['Listing','Not applicable'],['State and year','Not encoded']] :
     [['Listing',r.listed ? 'Listed' : 'Unlisted'],['Industry code',r.industry],['State',r.state],
      ['Incorporated',r.year],['Company type',r.companyType],['Registration',r.registration]]

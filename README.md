@@ -72,3 +72,4 @@ The audited Node runs processed 50,000 mixed identifiers in median times of 121 
 - [Geist font licence](OFL-Geist.txt) covers the bundled typeface under SIL OFL 1.1.
 
 The ai-chats directory is reserved for original exports. The AI review is an engineering retrospective.
+- Spreadsheet input accepts tabs and commas as cell separators, while quoted separators stay inside their cell. Internal spaces and non-breaking spaces remain invalid and identify the exact position.
